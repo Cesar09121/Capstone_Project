@@ -329,3 +329,49 @@ By the end of Week 10, significant progress was made in assembling the rover's e
 By the end of Week 11, the PS5 DualSense controller was successfully integrated with the robotic arm through the Raspberry Pi. The Raspberry Pi was able to communicate directly with the LeArm ESP32 through USB serial communication while simultaneously receiving controller inputs through Bluetooth. A new `controller_arm.py` program was developed to translate DualSense inputs into PWM commands for each of the arm's six servos. The right analog stick now controls the arm's base and shoulder, L1/R1 control the elbow, Square/X control wrist pitch, Circle/Triangle control wrist rotation, and L2/R2 control the gripper. The left analog stick remains reserved for rover driving so the existing motor controls are not affected. Individual servo directions and movement ranges were tested and adjusted as needed, including correcting the inverted shoulder direction and increasing the elbow's available range of motion. The next step will be to merge the working robotic arm control functionality into the existing `controller_drive.py` program so that a single PS5 controller can operate both the rover's drive system and robotic arm at the same time.
 
 ---
+
+## Week 12 - Robotic Arm Control Refinement and Rover Hardware Integration
+
+### Accomplishments
+
+- Continued improving the Raspberry Pi `controller_arm.py` program used to control the robotic arm with the PS5 DualSense controller.
+
+- Expanded the available PWM movement ranges for the robotic arm joints after testing showed that the earlier software limits were too restrictive and prevented some joints from using their full available range of motion.
+
+- Verified through additional testing that the arm can safely operate throughout the selected movement range without placing noticeable strain on the servos, allowing the broader PWM range to remain in use.
+
+- Identified an issue where a joint could suddenly move toward the default 1500 PWM position when it was first controlled after starting the program.
+
+- Determined that the sudden movement occurred because the Python program initially assumed that all servos were positioned at 1500 instead of knowing the actual position where each joint had previously been left.
+
+- Investigated the LeArm ESP32 servo position read command as a possible method of retrieving the current joint positions directly from the arm controller.
+
+- Determined that the factory firmware currently installed on the LeArm ESP32 does not return the complete servo position information provided by newer versions of the Hiwonder firmware.
+
+- Developed an alternative position-tracking system using an `arm_positions.json` file to store the most recently commanded position of each of the six robotic arm servos.
+
+- Updated `controller_arm.py` so that the program automatically saves the current position of each joint while the arm is being controlled.
+
+- Added functionality to load the previously saved servo positions whenever the program starts, allowing each joint to continue moving smoothly from its last commanded position instead of immediately jumping toward a default position.
+
+- Successfully tested the updated position-tracking system and confirmed that the robotic arm now resumes control smoothly from its previous position.
+
+- Maintained the completed PS5 controller mapping for all six robotic arm servos while keeping the left analog stick available for the rover's existing drive controls.
+
+- Confirmed that the robotic arm and rover drive programs can remain as separate Python files during development, allowing the arm and drivetrain to be tested independently while still using the same PS5 controller.
+
+- Finalized a physical mounting plan for the robotic arm and camera system on the rover, including the planned placement and general appearance of the arm and camera mounts on the completed chassis.
+
+- Completed the rover's core powertrain assembly, establishing the main drivetrain and electrical structure required for the rover to operate as a complete mobile platform.
+
+- Completed the core electrical connections throughout the rover and soldered the primary connections to provide more secure and stable electrical contact compared with temporary wiring connections.
+
+- Continued organizing the rover's power and control wiring so that the Raspberry Pi, motor drivers, robotic arm, sensors, and other major components can be integrated into the final chassis configuration.
+
+### Week 12 Outcome
+
+By the end of Week 12, the robotic arm control system was further refined and the rover's main hardware integration progressed significantly. The arm's software movement limits were expanded to provide a larger usable range of motion, and testing confirmed that the selected range could be used without placing noticeable strain on the servos. A major control issue was also resolved by replacing the fixed 1500 PWM startup assumption with a JSON-based position-tracking system. The updated `controller_arm.py` program now saves the last commanded position of every joint and reloads those values when the program starts, preventing the arm from unexpectedly snapping toward a default position when a new joint is selected.
+
+In addition to the software improvements, the physical design of the rover continued to move toward its final configuration. A mounting plan was finalized for the robotic arm and camera system, establishing how these components will be positioned on the rover chassis. The core powertrain was also completed, and the rover's main electrical connections were soldered to improve reliability and provide more stable connections throughout the system. These improvements bring both the hardware and software closer to the final integrated rover, with the next stage focused on operating the drivetrain and robotic arm together and completing the final mounting and system integration.
+
+---
