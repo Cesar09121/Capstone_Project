@@ -375,3 +375,39 @@ By the end of Week 12, the robotic arm control system was further refined and th
 In addition to the software improvements, the physical design of the rover continued to move toward its final configuration. A mounting plan was finalized for the robotic arm and camera system, establishing how these components will be positioned on the rover chassis. The core powertrain was also completed, and the rover's main electrical connections were soldered to improve reliability and provide more stable connections throughout the system. These improvements bring both the hardware and software closer to the final integrated rover, with the next stage focused on operating the drivetrain and robotic arm together and completing the final mounting and system integration.
 
 ---
+
+## Weeks 13 and 14 - Final Powertrain Assembly and Physical Hardware Integration
+
+### Accomplishments
+
+- Finalized soldering the remaining electrical connections throughout the rover's powertrain to provide secure and stable connections between the major electrical components.
+
+- Completed the permanent wiring connections for the rover's power distribution system, motor drivers, voltage converters, and other electrical components.
+
+- Secured the electrical components to the rover's frame to prevent unwanted movement during operation and establish a more permanent hardware configuration.
+
+- Continued organizing the power and control wiring throughout the chassis to reduce unnecessary clutter and minimize interference with the rover's moving components.
+
+- Implemented the physical mounting plan developed during Week 12 for the robotic arm and camera system.
+
+- Installed mounting brackets for both the RGB and MLX90640 thermal cameras, providing dedicated mounting locations for each camera on the rover.
+
+- Positioned the camera mounting brackets to provide the cameras with a forward-facing view of the rover's operating environment.
+
+- Installed an additional mounting bracket above the rover's chassis to provide an elevated platform for the robotic arm.
+
+- Established a dedicated mounting location for the robotic arm while maintaining space underneath for the rover's electrical components and wiring.
+
+- Continued integrating the mechanical and electrical systems into a single mobile platform rather than maintaining the individual components as separate development setups.
+
+- Brought the rover closer to its final physical configuration in preparation for complete system testing and the final project demonstration.
+
+### Weeks 13 and 14 Outcome
+
+By the end of Weeks 13 and 14, the primary focus was on completing the physical assembly of the rover and implementing the mounting plan developed during Week 12. The remaining electrical connections throughout the powertrain were soldered to improve connection reliability and reduce the likelihood of wires becoming disconnected during operation. The electrical components were also secured to the rover's frame, providing a more organized and permanent hardware configuration.
+
+The mechanical assembly progressed with the installation of mounting brackets for both the RGB and thermal cameras. An additional elevated mounting bracket was installed above the chassis to provide a dedicated platform for the robotic arm while maintaining sufficient space for the electrical components underneath.
+
+These accomplishments bring the rover significantly closer to its final design by combining the drivetrain, power distribution system, camera system, and robotic arm mounting structure into a single physical platform. The remaining focus is on final system testing, verifying that the hardware and software operate together as intended, and preparing the rover for its final project demonstration.
+
+---
